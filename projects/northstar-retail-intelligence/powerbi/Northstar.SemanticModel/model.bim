@@ -1,0 +1,684 @@
+{
+  "name": "Northstar",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "DataQuality",
+        "columns": [
+          {
+            "name": "Rule",
+            "dataType": "string",
+            "sourceColumn": "Rule",
+            "summarizeBy": "none",
+            "lineageTag": "bc400dba-0f6f-53e7-8b4b-0454bd755d24"
+          },
+          {
+            "name": "Rows",
+            "dataType": "int64",
+            "sourceColumn": "Rows",
+            "summarizeBy": "none",
+            "lineageTag": "ba12c987-97c5-5022-9c82-bbd1e098296e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DataQuality",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = if SourceMode = \"Fabric\" then Sql.Database(FabricServer, FabricDatabase){[Schema=\"dbo\", Item=\"dataquality\"]}[Data]",
+                "          else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/DataQuality.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Rule\", type text}, {\"Rows\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimChannel",
+        "columns": [
+          {
+            "name": "ChannelKey",
+            "dataType": "int64",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none",
+            "lineageTag": "b2663784-bd79-547e-9bfd-94a6af1927d1",
+            "isHidden": true
+          },
+          {
+            "name": "Channel",
+            "dataType": "string",
+            "sourceColumn": "Channel",
+            "summarizeBy": "none",
+            "lineageTag": "54f4439b-7402-5558-8844-64bf7e36079e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimChannel",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = if SourceMode = \"Fabric\" then Sql.Database(FabricServer, FabricDatabase){[Schema=\"dbo\", Item=\"dimchannel\"]}[Data]",
+                "          else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/DimChannel.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"ChannelKey\", Int64.Type}, {\"Channel\", type text}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "columns": [
+          {
+            "name": "CustomerKey",
+            "dataType": "int64",
+            "sourceColumn": "CustomerKey",
+            "summarizeBy": "none",
+            "lineageTag": "4f3d5d86-e4bf-5681-90d0-746da3d2e339",
+            "isHidden": true
+          },
+          {
+            "name": "Customer",
+            "dataType": "string",
+            "sourceColumn": "Customer",
+            "summarizeBy": "none",
+            "lineageTag": "d19b7de1-f917-57db-b316-4202d858ed10"
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none",
+            "lineageTag": "0585c9fd-91ba-56a9-89fa-ec4031406db7"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCustomer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = if SourceMode = \"Fabric\" then Sql.Database(FabricServer, FabricDatabase){[Schema=\"dbo\", Item=\"dimcustomer\"]}[Data]",
+                "          else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/DimCustomer.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"CustomerKey\", Int64.Type}, {\"Customer\", type text}, {\"Segment\", type text}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "lineageTag": "41d1ba32-73a9-5038-ad30-0b39ead2c422",
+            "isHidden": true
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "03b23a5e-9b38-5929-9773-072e91ba25aa",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none",
+            "lineageTag": "334f86f7-b5e1-5134-b87e-07b87eeca79a"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "lineageTag": "75ccfade-f2b5-527d-b584-6478b6bb3c22"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "summarizeBy": "none",
+            "lineageTag": "358b895e-69af-5785-aedb-fb20f0d9db33",
+            "sortByColumn": "Month"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none",
+            "lineageTag": "616af160-4008-5cd4-b2de-db7e1de687f1"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none",
+            "lineageTag": "19b9630d-97a6-5fc2-85f6-7be1b1f4cece"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = if SourceMode = \"Fabric\" then Sql.Database(FabricServer, FabricDatabase){[Schema=\"dbo\", Item=\"dimdate\"]}[Data]",
+                "          else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/DimDate.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"DateKey\", Int64.Type}, {\"Date\", type date}, {\"Year\", Int64.Type}, {\"Month\", Int64.Type}, {\"MonthName\", type text}, {\"YearMonth\", type text}, {\"Quarter\", type text}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimProduct",
+        "columns": [
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none",
+            "lineageTag": "08450c05-d8f1-5cd1-b975-a80f49fb5482",
+            "isHidden": true
+          },
+          {
+            "name": "Product",
+            "dataType": "string",
+            "sourceColumn": "Product",
+            "summarizeBy": "none",
+            "lineageTag": "3698da4c-060b-5994-9cf4-2db5b03f758b"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none",
+            "lineageTag": "7d5b01b0-9d99-5911-a2f7-abee2c493aa6"
+          },
+          {
+            "name": "ListPrice",
+            "dataType": "decimal",
+            "sourceColumn": "ListPrice",
+            "summarizeBy": "none",
+            "lineageTag": "fa127805-f4d1-53ad-97f0-9d7a96fef760",
+            "formatString": "$#,0.00;($#,0.00)"
+          },
+          {
+            "name": "UnitCost",
+            "dataType": "decimal",
+            "sourceColumn": "UnitCost",
+            "summarizeBy": "none",
+            "lineageTag": "bdccf79f-14f4-575d-8782-bd8069ef1647",
+            "formatString": "$#,0.00;($#,0.00)"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimProduct",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = if SourceMode = \"Fabric\" then Sql.Database(FabricServer, FabricDatabase){[Schema=\"dbo\", Item=\"dimproduct\"]}[Data]",
+                "          else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/DimProduct.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"ProductKey\", Int64.Type}, {\"Product\", type text}, {\"Category\", type text}, {\"ListPrice\", Currency.Type}, {\"UnitCost\", Currency.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimStore",
+        "columns": [
+          {
+            "name": "StoreKey",
+            "dataType": "int64",
+            "sourceColumn": "StoreKey",
+            "summarizeBy": "none",
+            "lineageTag": "dbf5a622-17c4-5a81-9915-b72e1cde64fe",
+            "isHidden": true
+          },
+          {
+            "name": "Store",
+            "dataType": "string",
+            "sourceColumn": "Store",
+            "summarizeBy": "none",
+            "lineageTag": "d386ed3d-f7c0-56f2-a574-6b221cd9ba00"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "summarizeBy": "none",
+            "lineageTag": "99e1f8e9-ea35-5a1a-893b-57deff965a87"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimStore",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = if SourceMode = \"Fabric\" then Sql.Database(FabricServer, FabricDatabase){[Schema=\"dbo\", Item=\"dimstore\"]}[Data]",
+                "          else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/DimStore.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"StoreKey\", Int64.Type}, {\"Store\", type text}, {\"Region\", type text}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactSales",
+        "columns": [
+          {
+            "name": "LineID",
+            "dataType": "string",
+            "sourceColumn": "LineID",
+            "summarizeBy": "none",
+            "lineageTag": "024cb573-7d93-556e-88b5-3d5b940088ff"
+          },
+          {
+            "name": "OrderID",
+            "dataType": "string",
+            "sourceColumn": "OrderID",
+            "summarizeBy": "none",
+            "lineageTag": "88b7f768-fb0e-5c7f-a22c-f837f0a15747"
+          },
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "lineageTag": "b1fdacf2-4741-5f7f-9297-8115c7107961",
+            "isHidden": true
+          },
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none",
+            "lineageTag": "4f799169-ccad-5e39-a1e9-3e83e71ff280",
+            "isHidden": true
+          },
+          {
+            "name": "StoreKey",
+            "dataType": "int64",
+            "sourceColumn": "StoreKey",
+            "summarizeBy": "none",
+            "lineageTag": "f81ec8b1-2e68-5e77-bad8-7ac49f512f5a",
+            "isHidden": true
+          },
+          {
+            "name": "CustomerKey",
+            "dataType": "int64",
+            "sourceColumn": "CustomerKey",
+            "summarizeBy": "none",
+            "lineageTag": "61a63304-dcd3-5870-a981-6336e9966ea8",
+            "isHidden": true
+          },
+          {
+            "name": "ChannelKey",
+            "dataType": "int64",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none",
+            "lineageTag": "bfc3a92c-2658-52b0-ba3c-60cbccec0870",
+            "isHidden": true
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "none",
+            "lineageTag": "d1150223-c0a8-5795-a97f-9d7d0e40d14c"
+          },
+          {
+            "name": "ReturnedQty",
+            "dataType": "int64",
+            "sourceColumn": "ReturnedQty",
+            "summarizeBy": "none",
+            "lineageTag": "c8df6886-5323-5e28-99bc-7e0390144a43"
+          },
+          {
+            "name": "GrossSales",
+            "dataType": "decimal",
+            "sourceColumn": "GrossSales",
+            "summarizeBy": "none",
+            "lineageTag": "6ef6118e-7264-5093-9a4c-90a1cf4d7fd7",
+            "formatString": "$#,0.00;($#,0.00)"
+          },
+          {
+            "name": "DiscountAmount",
+            "dataType": "decimal",
+            "sourceColumn": "DiscountAmount",
+            "summarizeBy": "none",
+            "lineageTag": "d51f6308-913a-5397-8616-9376fa0f51c8",
+            "formatString": "$#,0.00;($#,0.00)"
+          },
+          {
+            "name": "RefundAmount",
+            "dataType": "decimal",
+            "sourceColumn": "RefundAmount",
+            "summarizeBy": "none",
+            "lineageTag": "bbb1c82b-cb2a-5921-a2a9-b09e53f35451",
+            "formatString": "$#,0.00;($#,0.00)"
+          },
+          {
+            "name": "NetRevenue",
+            "dataType": "decimal",
+            "sourceColumn": "NetRevenue",
+            "summarizeBy": "none",
+            "lineageTag": "e7581958-9cb0-5d9a-b569-a77deda7d369",
+            "formatString": "$#,0.00;($#,0.00)"
+          },
+          {
+            "name": "NetCOGS",
+            "dataType": "decimal",
+            "sourceColumn": "NetCOGS",
+            "summarizeBy": "none",
+            "lineageTag": "4799f2b8-83f6-586a-9e14-1b4b8f33e8c6",
+            "formatString": "$#,0.00;($#,0.00)"
+          },
+          {
+            "name": "FreightAmount",
+            "dataType": "decimal",
+            "sourceColumn": "Freight",
+            "summarizeBy": "none",
+            "lineageTag": "c1cb58af-37d0-54f1-a3b3-3f088b792641",
+            "formatString": "$#,0.00;($#,0.00)"
+          },
+          {
+            "name": "ContributionAmount",
+            "dataType": "decimal",
+            "sourceColumn": "Contribution",
+            "summarizeBy": "none",
+            "lineageTag": "cf2bfa63-615e-5d5b-a935-6d2855a2ef80",
+            "formatString": "$#,0.00;($#,0.00)"
+          },
+          {
+            "name": "ShippedOrder",
+            "dataType": "int64",
+            "sourceColumn": "ShippedOrder",
+            "summarizeBy": "none",
+            "lineageTag": "1cd5ba91-edef-5ec1-a90a-3c4b7b62fbf2"
+          },
+          {
+            "name": "LateOrder",
+            "dataType": "int64",
+            "sourceColumn": "LateOrder",
+            "summarizeBy": "none",
+            "lineageTag": "71320458-fc47-5872-8017-f0dcea489ee5"
+          },
+          {
+            "name": "DeliveryDays",
+            "dataType": "int64",
+            "sourceColumn": "DeliveryDays",
+            "summarizeBy": "none",
+            "lineageTag": "10131e10-9c07-5169-a722-f49ef1871366"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactSales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = if SourceMode = \"Fabric\" then Sql.Database(FabricServer, FabricDatabase){[Schema=\"dbo\", Item=\"factsales\"]}[Data]",
+                "          else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/FactSales.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"LineID\", type text}, {\"OrderID\", type text}, {\"DateKey\", Int64.Type}, {\"ProductKey\", Int64.Type}, {\"StoreKey\", Int64.Type}, {\"CustomerKey\", Int64.Type}, {\"ChannelKey\", Int64.Type}, {\"Quantity\", Int64.Type}, {\"ReturnedQty\", Int64.Type}, {\"GrossSales\", Currency.Type}, {\"DiscountAmount\", Currency.Type}, {\"RefundAmount\", Currency.Type}, {\"NetRevenue\", Currency.Type}, {\"NetCOGS\", Currency.Type}, {\"Freight\", Currency.Type}, {\"Contribution\", Currency.Type}, {\"ShippedOrder\", Int64.Type}, {\"LateOrder\", Int64.Type}, {\"DeliveryDays\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Net Revenue",
+            "expression": "SUM(FactSales[NetRevenue])",
+            "formatString": "$#,0;($#,0);$0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Contribution",
+            "expression": "SUM(FactSales[ContributionAmount])",
+            "formatString": "$#,0;($#,0);$0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Contribution Margin",
+            "expression": "DIVIDE([Contribution], [Net Revenue])",
+            "formatString": "0.0%",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Orders",
+            "expression": "DISTINCTCOUNT(FactSales[OrderID])",
+            "formatString": "#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Units",
+            "expression": "SUM(FactSales[Quantity])",
+            "formatString": "#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Net COGS",
+            "expression": "SUM(FactSales[NetCOGS])",
+            "formatString": "$#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Freight",
+            "expression": "SUM(FactSales[FreightAmount])",
+            "formatString": "$#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Discounts",
+            "expression": "SUM(FactSales[DiscountAmount])",
+            "formatString": "$#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Refunds",
+            "expression": "SUM(FactSales[RefundAmount])",
+            "formatString": "$#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "AOV",
+            "expression": "DIVIDE([Net Revenue], [Orders])",
+            "formatString": "$#,0.00",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Returned Orders",
+            "expression": "CALCULATE([Orders], KEEPFILTERS(FactSales[ReturnedQty] > 0))",
+            "formatString": "#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Return Rate",
+            "expression": "DIVIDE([Returned Orders], [Orders])",
+            "formatString": "0.0%",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Shipped Orders",
+            "expression": "CALCULATE([Orders], KEEPFILTERS(FactSales[ShippedOrder] = 1))",
+            "formatString": "#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Late Orders",
+            "expression": "CALCULATE([Orders], KEEPFILTERS(FactSales[ShippedOrder] = 1), KEEPFILTERS(FactSales[LateOrder] = 1))",
+            "formatString": "#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "On Time Rate",
+            "expression": "IF([Shipped Orders] > 0, 1 - DIVIDE([Late Orders], [Shipped Orders]))",
+            "formatString": "0.0%",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Active Customers",
+            "expression": "DISTINCTCOUNT(FactSales[CustomerKey])",
+            "formatString": "#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Repeat Buyers",
+            "expression": "COUNTROWS(FILTER(VALUES(FactSales[CustomerKey]), CALCULATE([Orders]) > 1))",
+            "formatString": "#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Repeat Buyer Rate",
+            "expression": "DIVIDE([Repeat Buyers], [Active Customers])",
+            "formatString": "0.0%",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Revenue per Customer",
+            "expression": "DIVIDE([Net Revenue], [Active Customers])",
+            "formatString": "$#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          },
+          {
+            "name": "Accepted Lines",
+            "expression": "COUNTROWS(FactSales)",
+            "formatString": "#,0",
+            "displayFolder": "Business metrics",
+            "description": "See docs/metric-contract.md for grain and exclusions."
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"C:/Northstar/data/gold\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "SourceMode",
+        "kind": "m",
+        "expression": "\"Local\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "FabricServer",
+        "kind": "m",
+        "expression": "\"REPLACE_WITH_SQL_ENDPOINT\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "FabricDatabase",
+        "kind": "m",
+        "expression": "\"REPLACE_WITH_LAKEHOUSE_NAME\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "c2fbae52-9660-5991-9d6e-95c2fa5f5644",
+        "fromTable": "FactSales",
+        "fromColumn": "DateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "9d1248b6-76d0-5e8d-9d77-b07eee6c06e0",
+        "fromTable": "FactSales",
+        "fromColumn": "ProductKey",
+        "toTable": "DimProduct",
+        "toColumn": "ProductKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "64fecc59-3189-549b-8c60-b4737869d275",
+        "fromTable": "FactSales",
+        "fromColumn": "StoreKey",
+        "toTable": "DimStore",
+        "toColumn": "StoreKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "b975c343-99ec-5dad-a2d4-80ebe7771483",
+        "fromTable": "FactSales",
+        "fromColumn": "CustomerKey",
+        "toTable": "DimCustomer",
+        "toColumn": "CustomerKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "7ba69db0-0d55-55e2-85b7-c0a53d68be46",
+        "fromTable": "FactSales",
+        "fromColumn": "ChannelKey",
+        "toTable": "DimChannel",
+        "toColumn": "ChannelKey",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "roles": [
+      {
+        "name": "SouthRegionExample",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "DimStore",
+            "filterExpression": "[Region] = \"South\""
+          }
+        ]
+      }
+    ]
+  }
+}

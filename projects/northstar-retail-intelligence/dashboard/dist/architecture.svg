@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img" aria-labelledby="title desc"><title id="title">Northstar Microsoft Fabric architecture</title><desc id="desc">Source CSVs enter OneLake through upload or Data Factory Copy. Three notebooks create bronze, silver and gold. The SQL analytics endpoint feeds an Import semantic model and six-page Power BI report. A separate local build feeds a public synthetic browser demo.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#66818a"/></marker></defs><rect width="1400" height="860" rx="24" fill="#f3f7f9"/><rect width="1400" height="145" rx="24" fill="#122434"/><rect y="110" width="1400" height="35" fill="#122434"/>
+<text x="40" y="42" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#a9d9ce">NORTHSTAR  /  RETAIL INTELLIGENCE LAB</text>
+<text x="40" y="91" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#ffffff">From source evidence to a decision</text>
+<text x="40" y="122" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#c6d6df">Microsoft Fabric project architecture · Synthetic retail data · Mohith Reddy</text>
+<text x="40" y="190" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#007e7c">01  INGEST AND VALIDATE</text>
+<rect x="40" y="218" width="270" height="184" rx="12" fill="#fff" stroke="#c9d9df"/>
+<text x="60" y="249" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#007e7c">FIVE SOURCE EXPORTS</text>
+<text x="60" y="282" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#173445">CSV snapshot</text>
+<text x="60" y="315" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Orders · products · stores</text>
+<text x="60" y="341" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Customers · channels</text>
+<text x="60" y="367" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Upload or Data Factory Copy</text>
+<rect x="350" y="218" width="300" height="184" rx="12" fill="#fff" stroke="#c9d9df"/>
+<text x="370" y="249" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#007e7c">NOTEBOOK 00 · ONELAKE</text>
+<text x="370" y="282" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#173445">Bronze</text>
+<text x="370" y="315" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Immutable batch folders</text>
+<text x="370" y="341" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">SHA-256 manifest</text>
+<text x="370" y="367" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Same-batch change guard</text>
+<rect x="685" y="218" width="300" height="184" rx="12" fill="#fff" stroke="#c9d9df"/>
+<text x="705" y="249" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#007e7c">NOTEBOOK 01 · DELTA</text>
+<text x="705" y="282" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#173445">Silver</text>
+<text x="705" y="315" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Exact deduplication + validation</text>
+<text x="705" y="341" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Rejected rows in quarantine</text>
+<text x="705" y="367" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Verified staged snapshot</text>
+<rect x="1025" y="218" width="335" height="184" rx="12" fill="#fff" stroke="#c9d9df"/>
+<text x="1045" y="249" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#007e7c">NOTEBOOK 02 · DELTA</text>
+<text x="1045" y="282" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#173445">Gold</text>
+<text x="1045" y="315" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Fact + five dimensions + audit</text>
+<text x="1045" y="341" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Explicit dates and decimal money</text>
+<text x="1045" y="367" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Pre/post publication checks</text>
+<path d="M310 310L345 310" stroke="#66818a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M645 310L680 310" stroke="#66818a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M985 310L1020 310" stroke="#66818a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="350" y="423" width="1010" height="48" rx="9" fill="#e4f2ed"/>
+<text x="370" y="453" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#216359">Data Factory pipeline: Bronze → Silver → Gold · On success only · Sequential full-snapshot runs</text>
+<text x="40" y="525" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#007e7c">02  MODEL AND EXPLORE</text>
+<rect x="40" y="554" width="355" height="162" rx="12" fill="#fff" stroke="#c9d9df"/>
+<text x="60" y="585" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#007e7c">SEPARATE LOCAL BUILD</text>
+<text x="60" y="618" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#173445">Browser demonstration</text>
+<text x="60" y="651" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Same reference ETL and gold data</text>
+<text x="60" y="677" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">No tenant login · synthetic only</text>
+<rect x="440" y="554" width="285" height="162" rx="12" fill="#fff" stroke="#c9d9df"/>
+<text x="460" y="585" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#007e7c">LAKEHOUSE</text>
+<text x="460" y="618" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#173445">SQL analytics endpoint</text>
+<text x="460" y="651" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Seven typed gold tables</text>
+<text x="460" y="677" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Reconcile before model refresh</text>
+<rect x="770" y="554" width="285" height="162" rx="12" fill="#fff" stroke="#c9d9df"/>
+<text x="790" y="585" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#007e7c">POWER BI · IMPORT</text>
+<text x="790" y="618" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#173445">Semantic model</text>
+<text x="790" y="651" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Star schema · 20 DAX measures</text>
+<text x="790" y="677" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Example regional RLS role</text>
+<rect x="1100" y="554" width="260" height="162" rx="12" fill="#fff" stroke="#c9d9df"/>
+<text x="1120" y="585" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#007e7c">POWER BI · PBIR</text>
+<text x="1120" y="618" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#173445">Six-page report</text>
+<text x="1120" y="651" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Native visuals + synced filters</text>
+<text x="1120" y="677" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Publish app after tenant tests</text>
+<path d="M725 634L765 634" stroke="#66818a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1055 634L1095 634" stroke="#66818a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1190 402V493H582V549" stroke="#66818a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="40" y="770" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#007e7c">DESIGN BOUNDARY</text>
+<text x="40" y="800" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#173445">Local demo and editable source are provided. Fabric execution, native report rendering and app publishing require your environment.</text>
+<text x="40" y="830" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#506777">Full snapshots, not CDC. Import, not Direct Lake. Each Delta table is atomic; the multi-table refresh is not a single transaction.</text>
+</svg>

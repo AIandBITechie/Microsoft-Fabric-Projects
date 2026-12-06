@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.pbi/
+**/.pbi/
+*.pbix
+*.pbit
+.env
+.env.*
+!*.example
+pipeline-content.json

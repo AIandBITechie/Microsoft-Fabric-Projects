@@ -1,0 +1,25 @@
+ProductKey,Product,Category,ListPrice,UnitCost
+1,Trail shoes,Trail,42.75,24.37
+2,Trekking poles,Trail,59.85,35.16
+3,Daypack,Trail,76.95,46.7
+4,Rain shell,Trail,94.05,54.55
+5,Hydration pack,Trail,111.15,62.37
+6,Hiking socks,Trail,128.25,69.31
+7,Dome tent,Camp,65.25,38.65
+8,Sleeping bag,Camp,91.35,45.76
+9,Camp stove,Camp,117.45,62.36
+10,Lantern,Camp,143.55,86.2
+11,Sleeping mat,Camp,169.65,100.47
+12,Camp chair,Camp,195.75,97.06
+13,Fleece jacket,Everyday,24.75,12.98
+14,Travel bag,Everyday,34.65,19.99
+15,Water bottle,Everyday,44.55,25.31
+16,Merino tee,Everyday,54.45,29.86
+17,Cap,Everyday,64.35,38.61
+18,Utility shorts,Everyday,74.25,36.47
+19,Insulated jacket,Winter,81.0,44.31
+20,Snow boots,Winter,113.4,56.78
+21,Thermal layer,Winter,145.8,87.13
+22,Ski gloves,Winter,178.2,87.65
+23,Snow pants,Winter,210.6,113.36
+24,Wool beanie,Winter,243.0,138.22

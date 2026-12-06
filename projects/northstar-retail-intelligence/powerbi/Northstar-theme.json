@@ -1,0 +1,13 @@
+{
+  "name": "Northstar",
+  "dataColors": [
+    "#007E7C",
+    "#D58436",
+    "#355B83",
+    "#7FBFA7",
+    "#986D9E"
+  ],
+  "background": "#F4F7FA",
+  "foreground": "#183044",
+  "tableAccent": "#007E7C"
+}

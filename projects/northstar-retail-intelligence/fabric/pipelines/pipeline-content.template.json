@@ -1,0 +1,81 @@
+{
+  "properties": {
+    "description": "Northstar full-snapshot lab; attach the same default Lakehouse to all notebooks. Upload/copy all five inputs before running. No concurrent runs.",
+    "activities": [
+      {
+        "name": "00_bronze_snapshot",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60
+        },
+        "typeProperties": {
+          "notebookId": "REPLACE_NOTEBOOK_0_ID",
+          "workspaceId": "REPLACE_WORKSPACE_ID",
+          "notebookParameters": {
+            "batch_id": {
+              "value": "demo_2026_11",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "01_silver_transform",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "00_bronze_snapshot",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60
+        },
+        "typeProperties": {
+          "notebookId": "REPLACE_NOTEBOOK_1_ID",
+          "workspaceId": "REPLACE_WORKSPACE_ID",
+          "notebookParameters": {
+            "batch_id": {
+              "value": "demo_2026_11",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "02_gold_publish",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "01_silver_transform",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60
+        },
+        "typeProperties": {
+          "notebookId": "REPLACE_NOTEBOOK_2_ID",
+          "workspaceId": "REPLACE_WORKSPACE_ID",
+          "notebookParameters": {
+            "batch_id": {
+              "value": "demo_2026_11",
+              "type": "string"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

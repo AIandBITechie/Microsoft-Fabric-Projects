@@ -1,0 +1,59 @@
+Net Revenue =
+SUM(FactSales[NetRevenue])
+
+Contribution =
+SUM(FactSales[ContributionAmount])
+
+Contribution Margin =
+DIVIDE([Contribution], [Net Revenue])
+
+Orders =
+DISTINCTCOUNT(FactSales[OrderID])
+
+Units =
+SUM(FactSales[Quantity])
+
+Net COGS =
+SUM(FactSales[NetCOGS])
+
+Freight =
+SUM(FactSales[FreightAmount])
+
+Discounts =
+SUM(FactSales[DiscountAmount])
+
+Refunds =
+SUM(FactSales[RefundAmount])
+
+AOV =
+DIVIDE([Net Revenue], [Orders])
+
+Returned Orders =
+CALCULATE([Orders], KEEPFILTERS(FactSales[ReturnedQty] > 0))
+
+Return Rate =
+DIVIDE([Returned Orders], [Orders])
+
+Shipped Orders =
+CALCULATE([Orders], KEEPFILTERS(FactSales[ShippedOrder] = 1))
+
+Late Orders =
+CALCULATE([Orders], KEEPFILTERS(FactSales[ShippedOrder] = 1), KEEPFILTERS(FactSales[LateOrder] = 1))
+
+On Time Rate =
+IF([Shipped Orders] > 0, 1 - DIVIDE([Late Orders], [Shipped Orders]))
+
+Active Customers =
+DISTINCTCOUNT(FactSales[CustomerKey])
+
+Repeat Buyers =
+COUNTROWS(FILTER(VALUES(FactSales[CustomerKey]), CALCULATE([Orders]) > 1))
+
+Repeat Buyer Rate =
+DIVIDE([Repeat Buyers], [Active Customers])
+
+Revenue per Customer =
+DIVIDE([Net Revenue], [Active Customers])
+
+Accepted Lines =
+COUNTROWS(FactSales)

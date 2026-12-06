@@ -1,0 +1,57 @@
+{
+  "DataQuality": {
+    "Rule": "string",
+    "Rows": "int64"
+  },
+  "DimChannel": {
+    "ChannelKey": "int64",
+    "Channel": "string"
+  },
+  "DimCustomer": {
+    "CustomerKey": "int64",
+    "Customer": "string",
+    "Segment": "string"
+  },
+  "DimDate": {
+    "DateKey": "int64",
+    "Date": "dateTime",
+    "Year": "int64",
+    "Month": "int64",
+    "MonthName": "string",
+    "YearMonth": "string",
+    "Quarter": "string"
+  },
+  "DimProduct": {
+    "ProductKey": "int64",
+    "Product": "string",
+    "Category": "string",
+    "ListPrice": "decimal",
+    "UnitCost": "decimal"
+  },
+  "DimStore": {
+    "StoreKey": "int64",
+    "Store": "string",
+    "Region": "string"
+  },
+  "FactSales": {
+    "LineID": "string",
+    "OrderID": "string",
+    "DateKey": "int64",
+    "ProductKey": "int64",
+    "StoreKey": "int64",
+    "CustomerKey": "int64",
+    "ChannelKey": "int64",
+    "Quantity": "int64",
+    "ReturnedQty": "int64",
+    "GrossSales": "decimal",
+    "DiscountAmount": "decimal",
+    "RefundAmount": "decimal",
+    "NetRevenue": "decimal",
+    "NetCOGS": "decimal",
+    "Freight": "decimal",
+    "Contribution": "decimal",
+    "ShippedOrder": "int64",
+    "LateOrder": "int64",
+    "DeliveryDays": "int64"
+  }
+}
